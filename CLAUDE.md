@@ -13,11 +13,12 @@ This repository is public, including its history, commit messages and this file.
 | `index.html` | The resume. The only source for both the web page and the PDF. |
 | `projects.html` | The Projects page. Two groups, "Finance work" and "Things I've built", filled from labelled GitHub repositories and any cards added by hand. |
 | `style.css` | The look of both pages, and of the PDF (the `@media print` part). |
+| `robots.txt`, `sitemap.xml` | Tell search engines they may read the site and which pages it has. |
 | `fonts/` | Source Sans 3 in weights 400, 600 and 700, with its licence. |
 | `files/` | Reports and models that project cards link to. Create it when first needed. |
 | `.github/workflows/site.yml` | Makes the PDF and publishes the site. |
 
-It is plain HTML and CSS, with one short script in `projects.html`. No framework, build tool or Markdown source. Keep it that way: Ajo edits `index.html` by hand on GitHub.
+It is plain HTML and CSS, with one short script in `projects.html` and a block of search data in `index.html`. No framework, build tool or Markdown source. Keep it that way: Ajo edits `index.html` by hand on GitHub.
 
 ## How publishing works
 
@@ -25,7 +26,7 @@ Every push to `main` goes live. There is no staging step. The workflow:
 
 1. Stops if `index.html` contains `class="todo"` (see "Unfinished notes").
 2. Prints `index.html` to `resume.pdf` with headless Chrome.
-3. Copies `index.html`, `projects.html`, `style.css`, `resume.pdf`, `fonts/` and `files/` into the published site. Nothing else is published, so a new page or folder must be added to the "Collect the site" step.
+3. Copies `index.html`, `projects.html`, `style.css`, `robots.txt`, `sitemap.xml`, `resume.pdf`, `fonts/` and `files/` into the published site. Nothing else is published, so a new page or folder must be added to the "Collect the site" step.
 4. Deploys to GitHub Pages. The Pages source in the repository settings must stay "GitHub Actions".
 
 GitHub emails Ajo when a run fails, and the Actions tab says why.
@@ -72,6 +73,16 @@ Each card has the name, the description, a "View code" button, and an "Try it" b
 The "coming soon" line hides itself once "Finance work" has a card.
 
 Only add projects Ajo asks to show.
+
+## Being found on Google
+
+The aim is for searches of Ajo's name to find the site. None of this shows on the pages:
+
+- **Title and description:** each page has its own in its `<head>`, with "Ajo John, Chartered Accountant, Bengaluru" in both.
+- **Canonical link:** each page names its own full address, so Google doesn't treat `/` and `/index.html` as two pages.
+- **Search data:** the `application/ld+json` block in `index.html` (schema.org Person) gives name, job title, city, site address, and LinkedIn and GitHub profiles. Use only public facts that match the resume, and no email or phone. If the title, city or a profile link changes, change it here too.
+- **`sitemap.xml`:** lists the pages. A new page needs its own title, description and canonical link, and a line here.
+- **`robots.txt`:** allows everything and points to the sitemap.
 
 ## Theme
 
