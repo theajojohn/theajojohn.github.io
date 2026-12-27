@@ -56,10 +56,13 @@ li{margin-bottom:6px}
   .entry .date{margin:0}
 }
 .todo{background:#ffe58a;color:#1b1f23;padding:0 4px}
-.soon{margin-top:24px;font-size:20px;color:var(--soft)}
-.card:first-child{margin-top:32px}
-.card h2{margin-top:28px}
-.links{display:flex;flex-wrap:wrap;gap:4px 20px}
+/* Projects page */
+.soon{color:var(--soft)}
+.card h3{margin:20px 0 4px}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.links .button:hover{color:#fff}
+/* A group with no cards and no "coming soon" line stays hidden */
+.group:not(:has(.card,.soon)){display:none}
 /* Once a project card exists, hide the "coming soon" line */
 .cards:has(.card)+.soon{display:none}
 

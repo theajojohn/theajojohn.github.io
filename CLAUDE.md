@@ -11,7 +11,7 @@ This repository is public, including its history, commit messages and this file.
 | File | What it is |
 | --- | --- |
 | `index.html` | The resume. The only source for both the web page and the PDF. |
-| `projects.html` | The Projects page. Shows labelled GitHub repositories and any cards added by hand. Says "Projects coming soon." when there are none. |
+| `projects.html` | The Projects page. Two groups, "Finance work" and "Things I've built", filled from labelled GitHub repositories and any cards added by hand. |
 | `style.css` | The look of both pages, and of the PDF (the `@media print` part). |
 | `fonts/` | Source Sans 3 in weights 400, 600 and 700, with its licence. |
 | `files/` | Reports and models that project cards link to. Create it when first needed. |
@@ -44,23 +44,32 @@ GitHub emails Ajo when a run fails, and the Actions tab says why.
 - Write `&` as `&amp;`.
 - The buttons at the top, in order: "Hire me" (solid red; email with the subject "Opportunity for Ajo John"), "Request resume" (email with the subject "Resume request" and a short form for role and company), "Download CV" (the PDF) and "Projects". On a phone they sit in two rows of two. If the email address changes, change it in both email buttons and in the contact line.
 - Anything inside `class="web-only"` shows on the website and is left out of the PDF. `class="pdf-only"` is the reverse, used for the small line at the top of the PDF.
-- The PDF has no link to the Projects page while there are no projects. Raise it with Ajo when the first one is added.
+- The PDF has no link to the Projects page. Add one only if Ajo asks.
 
 **Unfinished notes:** wrap a point to settle in `<mark class="todo">...</mark>`. It shows in yellow and blocks publishing until removed. Pushed notes are still public in the repository, so use this for local drafts only.
 
 ## Adding a project
 
-**From GitHub (no edit to the site):** when someone opens `projects.html`, its script asks GitHub's public API for theajojohn's public repositories and adds a card (name, description, link) for each one with the topic `portfolio`, most recently pushed first. To add the topic: open the repository, click the gear next to "About", type `portfolio` under Topics, and save. The description in the same box is the text on the card. Removing the topic removes the card.
+**From GitHub (no edit to the site):** when someone opens `projects.html`, its script asks GitHub's public API for theajojohn's public repositories and adds a card for each one that has one of two topics, most recently pushed first:
 
-- Ajo chooses what to label. Never add or remove the topic without being asked.
+| Topic | Group on the page | When the group is empty |
+| --- | --- | --- |
+| `portfolio` | "Finance work" | Says "Coming soon." |
+| `other-project` | "Things I've built" | Hidden, heading included |
+
+A repository with neither topic doesn't show. One with both goes under "Finance work". To add a topic: open the repository, click the gear next to "About", type the topic under Topics, and save. The description in the same box is the text on the card. Removing the topic removes the card.
+
+Each card has the name, the description, a "View code" button, and an "Open app" button when the repository has its own GitHub Pages site. The title is the repository name unless the `titles` list in the script gives another, as it does for `cat-drills` ("CAT Drills").
+
+- Ajo chooses what to label. Never add or remove a topic without being asked.
 - Private repositories never appear. Only the first 100 repositories are read.
 - No key or login is used, and none may be added: the page is public. GitHub limits such requests to 60 an hour per visitor's network.
-- If GitHub can't be reached or refuses, the page shows only the cards added by hand, or "Projects coming soon."
+- If GitHub can't be reached or refuses, the page shows only the cards added by hand, and "Coming soon." under "Finance work" if it has none.
 - Names and descriptions are inserted as text, never as HTML. Keep it so.
 
-**By hand (a report or model not on GitHub):** copy the sample `<article class="card">` from the comment in `projects.html`, paste it just under `<div class="cards">`, and fill in the title, a two-line summary and the links. Put linked files in `files/`.
+**By hand (a report or model not on GitHub):** copy the sample `<article class="card">` from the comment in `projects.html`, paste it just under `<div class="cards">` in the right group, and fill in the title, a two-line summary and the links. Put linked files in `files/`.
 
-The "coming soon" line hides itself once a card exists.
+The "coming soon" line hides itself once "Finance work" has a card.
 
 Only add projects Ajo asks to show.
 

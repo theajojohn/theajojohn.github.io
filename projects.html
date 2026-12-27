@@ -20,48 +20,72 @@
 
 <!--
   GITHUB PROJECTS APPEAR BY THEMSELVES. On GitHub, open the repository, click
-  the gear next to "About", add the topic "portfolio" and save. Its name and
-  description become a card here. Remove the topic to take the card away.
+  the gear next to "About", add one of these topics and save:
+    portfolio       shows it under "Finance work"
+    other-project   shows it under "Things I've built"
+  Its name and description become a card here. Remove the topic to take the
+  card away.
 
   TO ADD A PROJECT THAT IS NOT ON GITHUB: copy the block below, paste it just
-  under <div class="cards">, and change the words and links. Put any file you
-  link to in the "files" folder.
+  under <div class="cards"> in the right group, and change the words and links.
+  Put any file you link to in the "files" folder.
 
-  "Projects coming soon" disappears by itself once there is a card.
+  "Coming soon" disappears by itself once "Finance work" has a card.
+  "Things I've built" stays hidden while it has none.
 
   <article class="card">
-    <h2>Project title</h2>
+    <h3>Project title</h3>
     <p>Two lines on what you looked at and what you found.</p>
-    <p class="links"><a href="files/my-report.pdf">Report (PDF)</a> <a href="files/my-model.xlsx">Model (Excel)</a></p>
+    <p class="links"><a class="button" href="files/my-report.pdf">Report (PDF)</a> <a class="button" href="files/my-model.xlsx">Model (Excel)</a></p>
   </article>
 -->
+<section class="group" id="portfolio">
+<h2>Finance work</h2>
 <div class="cards">
 </div>
-<p class="soon">Projects coming soon.</p>
+<p class="soon">Coming soon.</p>
+</section>
+
+<section class="group" id="other-project">
+<h2>Things I've built</h2>
+<div class="cards">
+</div>
+</section>
 
 </main>
 
-<!-- Adds a card for each public repository with the topic "portfolio" -->
+<!-- Adds a card for each public repository with the topic "portfolio" or "other-project" -->
 <script>
 {
+  // Card titles that should read differently from the repository name
+  const titles = {'cat-drills': 'CAT Drills'};
   const add = (parent, tag, text) => {
     const el = document.createElement(tag);
     el.textContent = text;
     parent.append(el);
     return el;
   };
+  const button = (parent, text, href, style) => {
+    const el = add(parent, 'a', text);
+    el.className = style;
+    el.href = href;
+  };
   fetch('https://api.github.com/users/theajojohn/repos?per_page=100&sort=pushed')
     .then(r => r.ok ? r.json() : [])
     .then(repos => {
-      for (const repo of repos.filter(r => (r.topics || []).includes('portfolio'))) {
+      for (const repo of repos) {
+        // With both topics, "portfolio" wins
+        const topic = ['portfolio', 'other-project'].find(t => (repo.topics || []).includes(t));
+        if (!topic) continue;
         const card = document.createElement('article');
         card.className = 'card';
-        add(card, 'h2', repo.name);
+        add(card, 'h3', titles[repo.name] || repo.name);
         if (repo.description) add(card, 'p', repo.description);
         const links = add(card, 'p', '');
         links.className = 'links';
-        add(links, 'a', 'View on GitHub').href = repo.html_url;
-        document.querySelector('.cards').append(card);
+        button(links, 'View code', repo.html_url, 'button');
+        if (repo.has_pages) button(links, 'Open app', `https://theajojohn.github.io/${repo.name}/`, 'button solid');
+        document.getElementById(topic).querySelector('.cards').append(card);
       }
     })
     .catch(() => {}); // GitHub can't be reached: the page stays as it is
