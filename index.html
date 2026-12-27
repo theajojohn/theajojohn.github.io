@@ -12,14 +12,20 @@
   THIS IS YOUR RESUME. Edit the words between the tags and commit.
   The website and resume.pdf both update by themselves in a minute or two.
   To add a bullet, copy a whole <li>...</li> line and change the words.
+  Bullets inside <ul class="wins"> are achievements and get a red marker.
 -->
 <main>
 
 <!-- ===== BUTTONS (website only, left out of the PDF) ===== -->
 <nav class="web-only">
+  <a class="button solid" href="mailto:johnajo2001@gmail.com?subject=Opportunity%20for%20Ajo%20John">Hire me</a>
+  <a class="button" href="mailto:johnajo2001@gmail.com?subject=Resume%20request&amp;body=Hi%20Ajo%2C%0D%0A%0D%0APlease%20send%20me%20your%20latest%20resume%20for%3A%0D%0A%0D%0ARole%3A%20%0D%0ACompany%3A%20">Request resume</a>
+  <a class="button" href="resume.pdf" download="Ajo-John-CV.pdf">Download CV</a>
   <a class="button" href="projects.html">Projects</a>
-  <a class="button solid" href="mailto:johnajo2001@gmail.com?subject=Opportunity%20for%20Ajo%20John">Contact me</a>
 </nav>
+
+<!-- ===== NOTE (PDF only, not shown on the website) ===== -->
+<p class="pdf-only">Full CV. Email me for a short resume tailored to your role.</p>
 
 <!-- ===== NAME AND CONTACT ===== -->
 <header>
@@ -56,6 +62,9 @@
   <!-- Job: Grant Thornton -->
   <h3>Walker Chandiok &amp; Co (Grant Thornton), Bengaluru</h3>
   <p class="when">Senior Associate, Statutory Audit | Joined Aug 2025</p>
+  <ul class="wins">
+    <li>Promoted to Senior Associate within six months; received a Spot Award.</li>
+  </ul>
 
   <h4>Earnings, valuation and business analysis</h4>
   <ul>
@@ -76,6 +85,10 @@
   <!-- Job: Varma & Varma -->
   <h3>Varma &amp; Varma Chartered Accountants, Trivandrum</h3>
   <p class="when">Articled Assistant, Audit and Advisory | Sep 2021 – Oct 2024</p>
+  <ul class="wins">
+    <li>Led on-site teams of 3–5 and cut the duration of two engagements from 84 to 45 days and from 45 to 29 days.</li>
+    <li>Led the firm-wide rollout of practice management software, including configuration and a three-day staff workshop.</li>
+  </ul>
 
   <h4>Credit, financial analysis and Ind AS</h4>
   <ul>
@@ -91,42 +104,86 @@
     <li>Reconciled a hospital’s GSTR-9 with its financial statements and resolved a turnover variance of about ₹24M.</li>
     <li>Delivered working papers and final reports for 18+ clients across statutory, tax, internal and concurrent audits, limited reviews and GST assurance.</li>
     <li>Vouched 1,200+ transaction documents and scrutinised ledgers for NBFC, luxury hotel and IT clients.</li>
-    <li>Led on-site teams of 3–5 and cut the duration of two engagements from 84 to 45 days and from 45 to 29 days.</li>
-    <li>Led the firm-wide rollout of practice management software, including configuration and a three-day staff workshop.</li>
   </ul>
 </section>
 
-<!-- ===== EDUCATION ===== -->
+<!-- ===== EDUCATION (newest first) ===== -->
 <section>
   <h2>Education</h2>
-  <ul class="plain">
-    <li><b>Chartered Accountant</b>, Institute of Chartered Accountants of India | Qualified May 2025 | 62% aggregate across all three levels</li>
-    <li><b>B.Com, Accounting and Finance</b>, Indira Gandhi National Open University | Dec 2024 | 68.92%, First Division</li>
-    <li><b>Class XII (PCMB)</b>, Kendriya Vidyalaya, CBSE | 2019 | 87.80%</li>
-    <li><b>Class X</b> | 2017 | 10 CGPA</li>
-  </ul>
+  <div class="entry main">
+    <p class="date">May 2025</p>
+    <div>
+      <h3>Chartered Accountant</h3>
+      <p>Institute of Chartered Accountants of India | 62% aggregate across all three levels</p>
+      <ul class="wins">
+        <li>Distinction in CA Foundation (76.25%).</li>
+        <li>Exemptions in six CA Intermediate papers and in Advanced Financial Management at CA Final.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="entry">
+    <p class="date">Dec 2024</p>
+    <div>
+      <h3>B.Com, Accounting and Finance</h3>
+      <p>Indira Gandhi National Open University | 68.92%, First Division</p>
+    </div>
+  </div>
+  <div class="entry">
+    <p class="date">2019</p>
+    <div>
+      <h3>Kendriya Vidyalaya Sangathan (CBSE)</h3>
+      <p><b>Class XII (PCMB)</b> | 87.80%</p>
+    </div>
+  </div>
+  <div class="entry">
+    <p class="date">2017</p>
+    <div>
+      <p><b>Class X</b> | 10 CGPA</p>
+      <ul class="wins">
+        <li>Merit certificate and cash prize from KVS for 10 CGPA in Class X.</li>
+        <li>Represented the North East Region at the Vidyarthi Vigyan Manthan national level, 2016 and 2017.</li>
+      </ul>
+    </div>
+  </div>
 </section>
 
 <!-- ===== CERTIFICATIONS (newest first) ===== -->
 <section>
   <h2>Certifications</h2>
-  <ul class="plain">
-    <li><b><a href="https://www.coursera.org/verify/EB8GB72HCE3Y">Global Financial Markets and Instruments</a></b>, Rice University (Coursera) | Dec 2026</li>
-    <li><b><a href="https://www.coursera.org/verify/514KQBF9NONZ">Research Methodologies</a></b>, Queen Mary University of London (Coursera) | Dec 2026</li>
-    <li><b><a href="https://www.coursera.org/verify/NJ1OH7FA0BOI">Programming for Everybody (Getting Started with Python)</a></b>, University of Michigan (Coursera) | Mar 2026</li>
-    <li><b>Certificate of Merit</b>, Central Board of Secondary Education | Dec 2017</li>
-  </ul>
+  <div class="entry">
+    <p class="date">Dec 2026</p>
+    <div>
+      <h3><a href="https://www.coursera.org/verify/EB8GB72HCE3Y">Global Financial Markets and Instruments</a></h3>
+      <p>Rice University (Coursera)</p>
+    </div>
+  </div>
+  <div class="entry">
+    <p class="date">Dec 2026</p>
+    <div>
+      <h3><a href="https://www.coursera.org/verify/514KQBF9NONZ">Research Methodologies</a></h3>
+      <p>Queen Mary University of London (Coursera)</p>
+    </div>
+  </div>
+  <div class="entry">
+    <p class="date">Mar 2026</p>
+    <div>
+      <h3><a href="https://www.coursera.org/verify/NJ1OH7FA0BOI">Programming for Everybody (Getting Started with Python)</a></h3>
+      <p>University of Michigan (Coursera)</p>
+    </div>
+  </div>
+  <div class="entry">
+    <p class="date">Dec 2017</p>
+    <div>
+      <h3>Certificate of Merit</h3>
+      <p>Central Board of Secondary Education</p>
+    </div>
+  </div>
 </section>
 
-<!-- ===== ACHIEVEMENTS ===== -->
+<!-- ===== LANGUAGES ===== -->
 <section>
-  <h2>Achievements</h2>
-  <ul>
-    <li>Promoted to Senior Associate within six months at Grant Thornton; received a Spot Award.</li>
-    <li>Distinction in CA Foundation (76.25%), exemptions in six CA Intermediate papers and in Advanced Financial Management at CA Final.</li>
-    <li>Represented the North East Region at the Vidyarthi Vigyan Manthan national level, 2016 and 2017.</li>
-  </ul>
-  <p><b>Languages:</b> English, Hindi, Malayalam (limited)</p>
+  <h2>Languages</h2>
+  <p>English, Hindi, Malayalam (limited)</p>
 </section>
 
 </main>

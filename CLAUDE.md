@@ -27,18 +27,23 @@ Every push to `main` goes live. There is no staging step. The workflow:
 2. Prints `index.html` to `resume.pdf` with headless Chrome.
 3. Copies `index.html`, `projects.html`, `style.css`, `resume.pdf`, `fonts/` and `files/` into the published site. Nothing else is published, so a new page or folder must be added to the "Collect the site" step.
 4. Deploys to GitHub Pages. The Pages source in the repository settings must stay "GitHub Actions".
-5. Fails the run if the PDF is over two pages. The site has already updated by then; the failure is the warning. GitHub emails Ajo when a run fails, and the Actions tab says what to fix.
 
-`resume.pdf` is made on each run and is not stored in the repository. Don't commit one. No button on the site links to it, by Ajo's choice, but it stays live at `/resume.pdf` so links already shared keep working. Don't remove the build.
+GitHub emails Ajo when a run fails, and the Actions tab says why.
+
+`resume.pdf` is made on each run and is not stored in the repository. Don't commit one. The "Download CV" button downloads it as `Ajo-John-CV.pdf`. It is the full CV and has no page limit.
 
 ## Editing the resume
 
 - Each part of `index.html` starts with a labelled comment, such as `===== EXPERIENCE =====`. Keep those labels and the plain structure.
 - A job is an `<h3>` (firm, city), a `<p class="when">` (title and dates), then `<h4>` groups with bullet lists.
-- Certifications sit directly below Education, newest first: name, issuer, month and year. Where there is a public verification page, the name links to it. Show the platform in brackets, such as "(Coursera)", and don't print credential numbers.
+- Sections run in this order: Summary, Core skills, Experience, Education, Certifications, Languages.
+- There is no Achievements section. Each achievement sits where it was earned, in a `<ul class="wins">`, which gives it a small red marker. In a job, that list goes first, straight under the title and dates.
+- Education and Certifications share one layout, newest first: a `<div class="entry">` with the date on the left (above, on a phone) and the details beside a thin line. `main` makes the line red and the heading larger, and is for the Chartered Accountant entry only.
+- Always show the school as "Kendriya Vidyalaya Sangathan". Ajo insists on it.
+- Certifications: name, issuer, month and year. Where there is a public verification page, the name links to it. Show the platform in brackets, such as "(Coursera)", and don't print credential numbers.
 - Write `&` as `&amp;`.
-- The buttons at the top are Projects and the main one, "Contact me", which opens an email to Ajo with the subject "Opportunity for Ajo John". If the email address changes, change it in the button and in the contact line.
-- Anything inside `class="web-only"` shows on the website and is left out of the PDF.
+- The buttons at the top, in order: "Hire me" (solid red; email with the subject "Opportunity for Ajo John"), "Request resume" (email with the subject "Resume request" and a short form for role and company), "Download CV" (the PDF) and "Projects". On a phone they sit in two rows of two. If the email address changes, change it in both email buttons and in the contact line.
+- Anything inside `class="web-only"` shows on the website and is left out of the PDF. `class="pdf-only"` is the reverse, used for the small line at the top of the PDF.
 - The PDF has no link to the Projects page while there are no projects. Raise it with Ajo when the first one is added.
 
 **Unfinished notes:** wrap a point to settle in `<mark class="todo">...</mark>`. It shows in yellow and blocks publishing until removed. Pushed notes are still public in the repository, so use this for local drafts only.
@@ -77,18 +82,22 @@ Keep the static font files. A variable font makes Chrome store the PDF text as T
 - Never name a client, or add details that would identify one.
 - Never add salary or other personal details.
 - Never invent or guess a fact, date or figure. Use only what Ajo has given, and ask if something is missing.
-- Keep the PDF within two pages.
 
 ## Checking a change
 
-Before pushing, look at both pages at desktop and phone width, then make the PDF from the repository folder and check it is two pages or fewer with selectable text:
+Match the check to the change, and check once:
+
+- **Small text edits:** one quick check that the change is live. Nothing more.
+- **Design or code changes:** before pushing, look at the changed pages at desktop and phone width, and at the PDF. After pushing, check that the "Update site and PDF" run passed and the change is live.
+
+To make the PDF locally:
 
 ```sh
 google-chrome --headless --no-pdf-header-footer --virtual-time-budget=5000 \
   --print-to-pdf=/tmp/resume.pdf "file://$PWD/index.html"
 ```
 
-After pushing, check that the "Update site and PDF" run passed and that the live pages and https://theajojohn.github.io/resume.pdf show the change. Browsers can hold on to the old `style.css` for a few minutes; a hard refresh (Ctrl+Shift+R) clears it.
+Browsers can hold on to the old `style.css` for a few minutes; a hard refresh (Ctrl+Shift+R) clears it.
 
 ## Working with Ajo
 

@@ -40,11 +40,3 @@ jobs:
           path: _site
       - id: deploy
         uses: actions/deploy-pages@v5
-      - name: Check the PDF is within two pages
-        run: |
-          pages=$(grep -ac '/Type /Page$' resume.pdf || true)
-          echo "resume.pdf has $pages page(s)"
-          if [ "$pages" -gt 2 ]; then
-            echo "::error::The site is updated, but resume.pdf is now $pages pages. Shorten the resume to get back to two."
-            exit 1
-          fi
