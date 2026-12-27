@@ -78,7 +78,7 @@ Only add projects Ajo asks to show.
 
 The aim is for searches of Ajo's name to find the site. None of this shows on the pages:
 
-- **Title and description:** each page has its own in its `<head>`, with "Ajo John, Chartered Accountant, Bengaluru" in both.
+- **Title and description:** each page has its own in its `<head>`, with "Ajo John, Chartered Accountant" in both titles. Ajo wants no city in the titles; it stays in the descriptions and the search data.
 - **Canonical link:** each page names its own full address, so Google doesn't treat `/` and `/index.html` as two pages.
 - **Search data:** the `application/ld+json` block in `index.html` (schema.org Person) gives name, job title, city, site address, and LinkedIn and GitHub profiles. Use only public facts that match the resume, and no email or phone. If the title, city or a profile link changes, change it here too.
 - **`sitemap.xml`:** lists the pages. A new page needs its own title, description and canonical link, and a line here.
