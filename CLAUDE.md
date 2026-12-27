@@ -35,6 +35,7 @@ Every push to `main` goes live. There is no staging step. The workflow:
 
 - Each part of `index.html` starts with a labelled comment, such as `===== EXPERIENCE =====`. Keep those labels and the plain structure.
 - A job is an `<h3>` (firm, city), a `<p class="when">` (title and dates), then `<h4>` groups with bullet lists.
+- Certifications sit directly below Education, newest first: name, issuer, month and year. Where there is a public verification page, the name links to it. Show the platform in brackets, such as "(Coursera)", and don't print credential numbers.
 - Write `&` as `&amp;`.
 - Anything inside `class="web-only"` shows on the website and is left out of the PDF.
 - The PDF has no link to the Projects page while there are no projects. Raise it with Ajo when the first one is added.
