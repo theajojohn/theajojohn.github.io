@@ -1,0 +1,55 @@
+/* Look of the site. You don't need to touch this to update your resume. */
+@font-face{font-family:"Source Sans 3";src:url(fonts/source-sans-3-latin-ext-400-normal.woff2) format("woff2");font-weight:400;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:"Source Sans 3";src:url(fonts/source-sans-3-latin-400-normal.woff2) format("woff2");font-weight:400;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Source Sans 3";src:url(fonts/source-sans-3-latin-ext-600-normal.woff2) format("woff2");font-weight:600;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:"Source Sans 3";src:url(fonts/source-sans-3-latin-600-normal.woff2) format("woff2");font-weight:600;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Source Sans 3";src:url(fonts/source-sans-3-latin-ext-700-normal.woff2) format("woff2");font-weight:700;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:"Source Sans 3";src:url(fonts/source-sans-3-latin-700-normal.woff2) format("woff2");font-weight:700;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+:root{color-scheme:light;--ink:#1b1f23;--soft:#545d66;--accent:#0b5c6b;--line:#d5dadd}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 "Source Sans 3",Arial,sans-serif;overflow-wrap:break-word}
+main{max-width:800px;margin:0 auto;padding:24px 20px 64px}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:40px}
+.button{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1.5px solid var(--accent);border-radius:6px;font-weight:600;text-decoration:none}
+.button:hover{background:#e9f2f4}
+.solid{background:var(--accent);color:#fff}
+.solid:hover{background:#08434e}
+h1{margin:0;font-size:44px;line-height:1.05;font-weight:700}
+.role{margin:10px 0 6px;font-size:20px;line-height:1.35}
+.contact{display:flex;flex-wrap:wrap;gap:4px 20px;margin:0;color:var(--soft)}
+h2{margin:36px 0 12px;padding-bottom:4px;border-bottom:1px solid var(--line);color:var(--accent);font-size:22px;line-height:1.25}
+h3{margin:24px 0 0;font-size:19px;line-height:1.3}
+h4{margin:14px 0 4px;font-size:17px;font-weight:600}
+p{margin:0 0 8px}
+.when{color:var(--soft)}
+ul{margin:0 0 8px;padding-left:20px}
+li{margin-bottom:6px}
+.plain{list-style:none;padding:0}
+.todo{background:#ffe58a;color:#1b1f23;padding:0 4px}
+.soon{margin-top:24px;font-size:20px;color:var(--soft)}
+.card:first-child{margin-top:32px}
+.card h2{margin-top:28px}
+.links{display:flex;flex-wrap:wrap;gap:4px 20px}
+/* Once a project card exists, hide the "coming soon" line */
+.cards:has(.card)+.soon{display:none}
+
+/* The PDF: A4, no buttons, sized to stay within two pages */
+@page{size:A4;margin:13mm 15mm}
+@media print{
+  .web-only{display:none}
+  body{font-size:10.3pt;line-height:1.34}
+  main{max-width:none;padding:0}
+  h1{font-size:23pt}
+  .role{font-size:11.5pt;margin:4pt 0 2pt}
+  h2{font-size:12.5pt;margin:11pt 0 5pt;padding-bottom:2pt;break-after:avoid}
+  h3{font-size:11.3pt;margin-top:9pt;break-after:avoid}
+  h4{font-size:10.3pt;margin:5pt 0 2pt;break-after:avoid}
+  .when{break-after:avoid;margin-bottom:3pt}
+  p{margin-bottom:4pt}
+  ul{margin-bottom:4pt;padding-left:13pt}
+  li{margin-bottom:2pt;break-inside:avoid}
+  .plain{padding:0}
+  .contact a{color:inherit;text-decoration:none}
+}

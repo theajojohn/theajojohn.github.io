@@ -1,0 +1,50 @@
+# Runs on every change: makes resume.pdf from index.html, then publishes the site.
+name: Update site and PDF
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Stop if a "to confirm" note is still in the resume
+        run: |
+          if grep -n 'class="todo"' index.html; then
+            echo "::error::Fill in or remove the highlighted notes in index.html first."
+            exit 1
+          fi
+      - name: Make resume.pdf
+        run: |
+          google-chrome --headless --no-sandbox --disable-gpu --no-pdf-header-footer \
+            --virtual-time-budget=5000 --print-to-pdf=resume.pdf "file://$PWD/index.html"
+          test -s resume.pdf
+      - name: Collect the site
+        run: |
+          mkdir _site
+          cp -r index.html projects.html style.css resume.pdf fonts _site/
+          if [ -d files ]; then cp -r files _site/; fi
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v5
+      - name: Check the PDF is within two pages
+        run: |
+          pages=$(grep -ac '/Type /Page$' resume.pdf || true)
+          echo "resume.pdf has $pages page(s)"
+          if [ "$pages" -gt 2 ]; then
+            echo "::error::The site is updated, but resume.pdf is now $pages pages. Shorten the resume to get back to two."
+            exit 1
+          fi
