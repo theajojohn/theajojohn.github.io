@@ -29,7 +29,7 @@ Every push to `main` goes live. There is no staging step. The workflow:
 4. Deploys to GitHub Pages. The Pages source in the repository settings must stay "GitHub Actions".
 5. Fails the run if the PDF is over two pages. The site has already updated by then; the failure is the warning. GitHub emails Ajo when a run fails, and the Actions tab says what to fix.
 
-`resume.pdf` is made on each run and is not stored in the repository. Don't commit one.
+`resume.pdf` is made on each run and is not stored in the repository. Don't commit one. No button on the site links to it, by Ajo's choice, but it stays live at `/resume.pdf` so links already shared keep working. Don't remove the build.
 
 ## Editing the resume
 
@@ -37,6 +37,7 @@ Every push to `main` goes live. There is no staging step. The workflow:
 - A job is an `<h3>` (firm, city), a `<p class="when">` (title and dates), then `<h4>` groups with bullet lists.
 - Certifications sit directly below Education, newest first: name, issuer, month and year. Where there is a public verification page, the name links to it. Show the platform in brackets, such as "(Coursera)", and don't print credential numbers.
 - Write `&` as `&amp;`.
+- The buttons at the top are Projects and the main one, "Contact me", which opens an email to Ajo with the subject "Opportunity for Ajo John". If the email address changes, change it in the button and in the contact line.
 - Anything inside `class="web-only"` shows on the website and is left out of the PDF.
 - The PDF has no link to the Projects page while there are no projects. Raise it with Ajo when the first one is added.
 
