@@ -16,7 +16,6 @@ This repository is public, including its history, commit messages and this file.
 | `fonts/` | Source Sans 3 in weights 400, 600 and 700, with its licence. |
 | `files/` | Reports and models that project cards link to. Create it when first needed. |
 | `.github/workflows/site.yml` | Makes the PDF and publishes the site. |
-| `README.md` | Short how-to for Ajo. |
 
 It is plain HTML and CSS. No JavaScript, framework, build tool or Markdown source. Keep it that way: Ajo edits `index.html` by hand on GitHub.
 
@@ -28,7 +27,7 @@ Every push to `main` goes live. There is no staging step. The workflow:
 2. Prints `index.html` to `resume.pdf` with headless Chrome.
 3. Copies `index.html`, `projects.html`, `style.css`, `resume.pdf`, `fonts/` and `files/` into the published site. Nothing else is published, so a new page or folder must be added to the "Collect the site" step.
 4. Deploys to GitHub Pages. The Pages source in the repository settings must stay "GitHub Actions".
-5. Fails the run if the PDF is over two pages. The site has already updated by then; the failure is the warning.
+5. Fails the run if the PDF is over two pages. The site has already updated by then; the failure is the warning. GitHub emails Ajo when a run fails, and the Actions tab says what to fix.
 
 `resume.pdf` is made on each run and is not stored in the repository. Don't commit one.
 
