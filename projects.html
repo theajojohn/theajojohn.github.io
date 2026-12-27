@@ -58,7 +58,7 @@
 <script>
 {
   // Card titles that should read differently from the repository name
-  const titles = {'cat-drills': 'CAT Drills'};
+  const titles = {'cat-drills': 'Aptitude Practice Drills'};
   const add = (parent, tag, text) => {
     const el = document.createElement(tag);
     el.textContent = text;
@@ -84,7 +84,7 @@
         const links = add(card, 'p', '');
         links.className = 'links';
         button(links, 'View code', repo.html_url, 'button');
-        if (repo.has_pages) button(links, 'Open app', `https://theajojohn.github.io/${repo.name}/`, 'button solid');
+        if (repo.has_pages) button(links, 'Try it', `https://theajojohn.github.io/${repo.name}/`, 'button solid');
         document.getElementById(topic).querySelector('.cards').append(card);
       }
     })

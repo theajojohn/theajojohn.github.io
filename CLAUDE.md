@@ -59,7 +59,7 @@ GitHub emails Ajo when a run fails, and the Actions tab says why.
 
 A repository with neither topic doesn't show. One with both goes under "Finance work". To add a topic: open the repository, click the gear next to "About", type the topic under Topics, and save. The description in the same box is the text on the card. Removing the topic removes the card.
 
-Each card has the name, the description, a "View code" button, and an "Open app" button when the repository has its own GitHub Pages site. The title is the repository name unless the `titles` list in the script gives another, as it does for `cat-drills` ("CAT Drills").
+Each card has the name, the description, a "View code" button, and an "Try it" button when the repository has its own GitHub Pages site. The title is the repository name unless the `titles` list in the script gives another, as it does for `cat-drills` ("Aptitude Practice Drills").
 
 - Ajo chooses what to label. Never add or remove a topic without being asked.
 - Private repositories never appear. Only the first 100 repositories are read.
