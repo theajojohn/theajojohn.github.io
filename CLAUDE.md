@@ -11,13 +11,13 @@ This repository is public, including its history, commit messages and this file.
 | File | What it is |
 | --- | --- |
 | `index.html` | The resume. The only source for both the web page and the PDF. |
-| `projects.html` | The Projects page. Says "Projects coming soon." until it has a card. |
+| `projects.html` | The Projects page. Shows labelled GitHub repositories and any cards added by hand. Says "Projects coming soon." when there are none. |
 | `style.css` | The look of both pages, and of the PDF (the `@media print` part). |
 | `fonts/` | Source Sans 3 in weights 400, 600 and 700, with its licence. |
 | `files/` | Reports and models that project cards link to. Create it when first needed. |
 | `.github/workflows/site.yml` | Makes the PDF and publishes the site. |
 
-It is plain HTML and CSS. No JavaScript, framework, build tool or Markdown source. Keep it that way: Ajo edits `index.html` by hand on GitHub.
+It is plain HTML and CSS, with one short script in `projects.html`. No framework, build tool or Markdown source. Keep it that way: Ajo edits `index.html` by hand on GitHub.
 
 ## How publishing works
 
@@ -43,7 +43,17 @@ Every push to `main` goes live. There is no staging step. The workflow:
 
 ## Adding a project
 
-Copy the sample `<article class="card">` from the comment in `projects.html`, paste it just under `<div class="cards">`, and fill in the title, a two-line summary and the links. Put linked files in `files/`. The "coming soon" line hides itself once a card exists.
+**From GitHub (no edit to the site):** when someone opens `projects.html`, its script asks GitHub's public API for theajojohn's public repositories and adds a card (name, description, link) for each one with the topic `portfolio`, most recently pushed first. To add the topic: open the repository, click the gear next to "About", type `portfolio` under Topics, and save. The description in the same box is the text on the card. Removing the topic removes the card.
+
+- Ajo chooses what to label. Never add or remove the topic without being asked.
+- Private repositories never appear. Only the first 100 repositories are read.
+- No key or login is used, and none may be added: the page is public. GitHub limits such requests to 60 an hour per visitor's network.
+- If GitHub can't be reached or refuses, the page shows only the cards added by hand, or "Projects coming soon."
+- Names and descriptions are inserted as text, never as HTML. Keep it so.
+
+**By hand (a report or model not on GitHub):** copy the sample `<article class="card">` from the comment in `projects.html`, paste it just under `<div class="cards">`, and fill in the title, a two-line summary and the links. Put linked files in `files/`.
+
+The "coming soon" line hides itself once a card exists.
 
 Only add projects Ajo asks to show.
 

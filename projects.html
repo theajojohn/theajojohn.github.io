@@ -19,10 +19,15 @@
 </header>
 
 <!--
-  TO ADD A PROJECT: copy the block below, paste it just under
-  <div class="cards">, and change the words and links.
+  GITHUB PROJECTS APPEAR BY THEMSELVES. On GitHub, open the repository, click
+  the gear next to "About", add the topic "portfolio" and save. Its name and
+  description become a card here. Remove the topic to take the card away.
+
+  TO ADD A PROJECT THAT IS NOT ON GITHUB: copy the block below, paste it just
+  under <div class="cards">, and change the words and links. Put any file you
+  link to in the "files" folder.
+
   "Projects coming soon" disappears by itself once there is a card.
-  Put any file you link to in the "files" folder.
 
   <article class="card">
     <h2>Project title</h2>
@@ -35,5 +40,32 @@
 <p class="soon">Projects coming soon.</p>
 
 </main>
+
+<!-- Adds a card for each public repository with the topic "portfolio" -->
+<script>
+{
+  const add = (parent, tag, text) => {
+    const el = document.createElement(tag);
+    el.textContent = text;
+    parent.append(el);
+    return el;
+  };
+  fetch('https://api.github.com/users/theajojohn/repos?per_page=100&sort=pushed')
+    .then(r => r.ok ? r.json() : [])
+    .then(repos => {
+      for (const repo of repos.filter(r => (r.topics || []).includes('portfolio'))) {
+        const card = document.createElement('article');
+        card.className = 'card';
+        add(card, 'h2', repo.name);
+        if (repo.description) add(card, 'p', repo.description);
+        const links = add(card, 'p', '');
+        links.className = 'links';
+        add(links, 'a', 'View on GitHub').href = repo.html_url;
+        document.querySelector('.cards').append(card);
+      }
+    })
+    .catch(() => {}); // GitHub can't be reached: the page stays as it is
+}
+</script>
 </body>
 </html>
