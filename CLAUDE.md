@@ -44,7 +44,8 @@ GitHub emails Ajo when a run fails, and the Actions tab says why.
 - Certifications: name, issuer, month and year. Where there is a public verification page, the name links to it. Show the platform in brackets, such as "(Coursera)", and don't print credential numbers.
 - Write `&` as `&amp;`.
 - The buttons at the top, in order: "Hire me" (solid red; email with the subject "Opportunity for Ajo John"), "Request resume" (email with the subject "Resume request" and a short form for role and company), "Download CV" (the PDF) and "Projects". On a phone they sit in two rows of two. If the email address changes, change it in both email buttons and in the contact line.
-- Anything inside `class="web-only"` shows on the website and is left out of the PDF. `class="pdf-only"` is the reverse, used for the small line at the top of the PDF.
+- Anything inside `class="web-only"` shows on the website and is left out of the PDF. `class="pdf-only"` is the reverse, used for the small line at the top of the PDF and the "Personal Website" link.
+- In the contact line, links show as names, not addresses: "LinkedIn" on the page and in the PDF, and "Personal Website" (this site) in the PDF only. They are underlined in the PDF so they read as links.
 - The PDF has no link to the Projects page. Add one only if Ajo asks.
 
 **Unfinished notes:** wrap a point to settle in `<mark class="todo">...</mark>`. It shows in yellow and blocks publishing until removed. Pushed notes are still public in the repository, so use this for local drafts only.
