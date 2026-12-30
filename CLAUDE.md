@@ -39,7 +39,7 @@ GitHub emails Ajo when a run fails, and the Actions tab says why.
 - A job is an `<h3>` (firm, city), a `<p class="when">` (title and dates), then `<h4>` groups with bullet lists.
 - Sections run in this order: Summary, Core skills, Experience, Education, Certifications, Languages.
 - There is no Achievements section. Each achievement sits where it was earned, in a `<ul class="wins">`, which gives it a small red marker. In a job, that list goes first, straight under the title and dates.
-- Education and Certifications share one layout, newest first: a `<div class="entry">` with the date on the left (above, on a phone) and the details beside a thin line. `main` makes the line red and the heading larger, and is for the Chartered Accountant entry only.
+- Education and Certifications share one layout, newest first: a `<div class="entry">` with the date on the left (above, on a phone) and the details beside a thin line. `main` makes the line red and the heading larger, and is for the Chartered Accountant entry only. That entry stays at the top of Education. A degree still in progress shows its start and end dates and "(pursuing)" after its name; when it is finished, drop "(pursuing)" and show only the finish date.
 - Always show the school as "Kendriya Vidyalaya Sangathan". Ajo insists on it.
 - Certifications: name, issuer, month and year. Where there is a public verification page, the name links to it. Show the platform in brackets, such as "(Coursera)", and don't print credential numbers.
 - Write `&` as `&amp;`.
